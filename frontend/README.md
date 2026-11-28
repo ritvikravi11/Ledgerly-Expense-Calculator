@@ -12,7 +12,9 @@ npm install
 npm run dev
 ```
 
-The frontend calls `http://localhost:8081/api`.
+Set `VITE_API_URL` to the backend API base URL when deploying. If unset, the
+frontend uses `http://localhost:8081/api` for local development. Vercel's
+rewrite configuration serves the React app for client-side routes.
 
 ## Validate
 

@@ -1,6 +1,6 @@
 # Project Architecture & Guardrails
 - Workspace root has two folders: `/backend` (Spring Boot) and `/frontend` (React Vite).
-- Backend: Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Lombok.
+- Backend: Java 25 (LTS), Spring Boot, Spring Data JPA, PostgreSQL, Lombok.
 - Frontend: React, TypeScript, Vite, Tailwind CSS, Recharts, Axios, Lucide React.
 - Package base: `com.expensetracker` with subpackages `config`, `controller`, `dto`, `entity`, `repository`, `service`.
 - Money Rule: ALWAYS use `BigDecimal` in Java and `DECIMAL(12,2)` in SQL. Never use `double` or `float`.

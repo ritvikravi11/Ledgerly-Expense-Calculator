@@ -11,7 +11,7 @@ Ledgerly is a full-stack personal finance app for recording income and expenses,
 
 ## Tech stack
 
-- **Backend:** Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Spring Security, JWT
+- **Backend:** Java 25 (LTS), Spring Boot, Spring Data JPA, PostgreSQL, Spring Security, JWT
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, Axios, Recharts, Lucide React
 - **Testing:** JUnit, Spring Boot Test, H2 in-memory database
 
@@ -37,13 +37,13 @@ frontend/
     App.tsx       Protected dashboard and application shell
 ```
 
-The frontend calls the backend at `http://localhost:8081/api`. The API applies JWT authentication to `/api/**` other than `/api/auth/**`; user-owned records are scoped to the authenticated account.
+The frontend calls the backend at `http://localhost:8081/api` by default; set `VITE_API_URL` in the frontend environment to use a deployed API. The API applies JWT authentication to `/api/**` other than `/api/auth/**`; user-owned records are scoped to the authenticated account.
 
 ## Local setup
 
 ### Prerequisites
 
-- Java 21
+- Java 25 (LTS)
 - Node.js 20.19+ or 22.12+
 - PostgreSQL
 
@@ -81,7 +81,7 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-The API starts on `http://localhost:8081`. The allowed frontend origin is `http://localhost:5173`.
+The API starts on `http://localhost:8081` by default. Configure `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `PORT`, `JWT_SECRET`, and `FRONTEND_URL` in the backend environment for deployment. `FRONTEND_URL` accepts a comma-separated list of allowed origins; its local default is `http://localhost:5173`. The backend can be built with `backend/Dockerfile`.
 
 ### 3. Start the frontend
 
